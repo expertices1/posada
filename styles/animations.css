@@ -1,0 +1,50 @@
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 50% { opacity: .35; } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes slide-up { from { transform: translateY(40px); opacity: 0; } }
+
+/* Cuenta regresiva: cada número entra grande y se asienta */
+@keyframes count-pop {
+  0%   { transform: scale(1.8); opacity: 0; }
+  25%  { transform: scale(1);   opacity: 1; }
+  80%  { transform: scale(.92); opacity: 1; }
+  100% { transform: scale(.7);  opacity: 0; }
+}
+.stage__countdown span { display: block; animation: count-pop 1s var(--ease-out) both; }
+
+/* Flash de obturador */
+@keyframes flash { 0% { opacity: .95; } 100% { opacity: 0; } }
+.stage__flash.is-firing { animation: flash 420ms ease-out both; }
+
+/* Revelado del resultado */
+@keyframes develop {
+  from { opacity: 0; transform: scale(.94) translateY(10px); filter: brightness(1.6) saturate(.4); }
+  to   { opacity: 1; transform: none; filter: none; }
+}
+.stage--result.is-revealing { animation: develop 620ms var(--ease-out) both; }
+
+/* Bienvenida: entrada escalonada */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+.screen--welcome.is-active .welcome__preview { animation: rise 600ms var(--ease-out) both; }
+.screen--welcome.is-active .welcome__copy    { animation: rise 600ms 80ms var(--ease-out) both; }
+.screen--welcome.is-active .welcome__actions { animation: rise 600ms 160ms var(--ease-out) both; }
+.screen--welcome.is-active .welcome__footer  { animation: rise 600ms 240ms var(--ease-out) both; }
+
+/* Flotación suave del marco de muestra */
+@keyframes float { 50% { transform: translateY(-6px) rotate(-.6deg); } }
+.screen--welcome.is-active .frame-box { animation: float 6s ease-in-out 700ms infinite; }
+
+/* Acción secundaria de resultado: énfasis tras descargar */
+@keyframes nudge { 30% { transform: scale(1.04); } 60% { transform: scale(.98); } }
+.btn.is-nudged { animation: nudge 420ms var(--ease-spring); }
+
+/* Movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 1ms !important;
+  }
+  .screen--welcome.is-active .frame-box { animation: none; }
+  .stage__countdown span { animation: none; }
+}

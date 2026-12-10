@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0A1538">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Cabina fotográfica en tu navegador. Las fotos se procesan solo en tu dispositivo.">
+  <meta name="referrer" content="no-referrer">
+  <title>Photo Booth</title>
+  <link rel="icon" href="assets/branding/logo.svg" type="image/svg+xml">
+  <link rel="modulepreload" href="config/campaign.js">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/base.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/screens.css">
+  <link rel="stylesheet" href="styles/animations.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <!-- Iconografía (sprite SVG en línea: 0 solicitudes extra) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.3l1.4-2h5.6l1.4 2h1.3A2.5 2.5 0 0 1 20 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-11A2.5 2.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17 4.5-4.5 3.5 3.5 2.5-2.5L20 18.5"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></symbol>
+      <symbol id="i-flip" viewBox="0 0 24 24"><path d="M4.5 9.5A8 8 0 0 1 18.4 7M19.5 14.5A8 8 0 0 1 5.6 17"/><path d="M18.8 3.5v4h-4M5.2 20.5v-4h4"/></symbol>
+      <symbol id="i-timer" viewBox="0 0 24 24"><circle cx="12" cy="13.5" r="7"/><path d="M12 10v3.5l2.2 1.6M9.5 3h5"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4m0 0L8 8m4-4 4 4"/><path d="M8 11H6.5A1.5 1.5 0 0 0 5 12.5v6A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5v-6a1.5 1.5 0 0 0-1.5-1.5H16"/></symbol>
+      <symbol id="i-retake" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.1-5"/><path d="M5 4v4h4"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 4v6h6"/><path d="M4.8 15a8 8 0 1 0 .9-8.3L4 10"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v4.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 4 18.5v-11A1.5 1.5 0 0 1 5.5 6H10"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5.5M12 16.2v.1"/></symbol>
+    </defs>
+  </svg>
+
+  <div id="app" class="app">
+
+    <!-- ============ 1. BIENVENIDA ============ -->
+    <section class="screen screen--welcome is-active" data-screen="welcome" aria-labelledby="welcome-title">
+      <header class="welcome__brand">
+        <img class="welcome__logo" data-bind="logo" alt="" hidden>
+      </header>
+
+      <figure class="welcome__preview" aria-hidden="true">
+        <div class="frame-box" data-frame-box>
+          <div class="frame-box__placeholder">
+            <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet"><circle cx="50" cy="42" r="15"/><path d="M18 100c2-20 15-32 32-32s30 12 32 32z"/></svg>
+          </div>
+          <img class="frame-box__frame" data-bind="frame" alt="">
+        </div>
+      </figure>
+
+      <div class="welcome__copy">
+        <p class="eyebrow" data-bind="campaignName"></p>
+        <h1 id="welcome-title" class="welcome__title" data-bind="appName"></h1>
+        <p class="welcome__text" data-bind="welcomeText"></p>
+      </div>
+
+      <div class="welcome__actions">
+        <button class="btn btn--primary btn--xl" type="button" data-action="start-camera">
+          <svg class="icon" aria-hidden="true"><use href="#i-camera"/></svg>
+          <span>Tomar fotografía</span>
+        </button>
+        <button class="btn btn--ghost" type="button" data-action="pick-file" data-feature="gallery">
+          <svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>
+          <span>Elegir de mi galería</span>
+        </button>
+      </div>
+
+      <footer class="welcome__footer">
+        <p class="privacy-note">
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"/></svg>
+          <span>Tus fotos se procesan solo en este dispositivo. No se suben ni se guardan en ningún servidor.</span>
+        </p>
+        <a class="institutional-link" data-bind="institutionalLink" target="_blank" rel="noopener noreferrer" hidden></a>
+      </footer>
+    </section>
+
+    <!-- ============ 2. CÁMARA ============ -->
+    <section class="screen screen--camera" data-screen="camera" aria-label="Cámara" inert>
+      <div class="bar bar--top">
+        <button class="icon-btn" type="button" data-action="go-home" aria-label="Volver al inicio">
+          <svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>
+        </button>
+        <p class="status-pill" data-camera-status role="status" aria-live="polite">
+          <span class="status-pill__dot"></span><span class="status-pill__text">Preparando cámara…</span>
+        </p>
+        <button class="icon-btn icon-btn--label" type="button" data-action="cycle-timer" data-feature="timer" aria-label="Temporizador: desactivado">
+          <svg class="icon" aria-hidden="true"><use href="#i-timer"/></svg>
+          <span class="icon-btn__value" data-timer-label>No</span>
+        </button>
+      </div>
+
+      <div class="viewport" data-viewport>
+        <div class="stage" data-stage="camera">
+          <video class="stage__video" data-camera-video playsinline muted autoplay disablepictureinpicture></video>
+          <img class="stage__frame" data-bind="frame" alt="">
+          <div class="stage__countdown" data-countdown aria-live="assertive"></div>
+          <div class="stage__flash" data-flash></div>
+          <div class="stage__message" data-camera-message hidden>
+            <div class="spinner" data-msg-spinner></div>
+            <svg class="icon icon--lg" data-msg-icon aria-hidden="true" hidden><use href="#i-alert"/></svg>
+            <h2 class="stage__message-title" data-msg-title></h2>
+            <p class="stage__message-text" data-msg-text></p>
+            <div class="stage__message-actions">
+              <button class="btn btn--primary btn--sm" type="button" data-action="retry-camera" hidden>Reintentar</button>
+              <button class="btn btn--light btn--sm" type="button" data-action="pick-file" data-feature="gallery" data-msg-gallery hidden>Usar foto de galería</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bar bar--bottom">
+        <button class="icon-btn icon-btn--round" type="button" data-action="pick-file" data-feature="gallery" aria-label="Elegir de mi galería">
+          <svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>
+        </button>
+        <button class="shutter" type="button" data-action="shutter" aria-label="Tomar fotografía" disabled>
+          <span class="shutter__ring"></span><span class="shutter__core"></span>
+        </button>
+        <button class="icon-btn icon-btn--round" type="button" data-action="flip-camera" aria-label="Cambiar a cámara trasera" disabled>
+          <svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ 3. EDITOR (foto importada) ============ -->
+    <section class="screen screen--editor" data-screen="editor" aria-labelledby="editor-title" inert>
+      <div class="bar bar--top">
+        <button class="icon-btn" type="button" data-action="editor-cancel" aria-label="Cancelar">
+          <svg class="icon" aria-hidden="true"><use href="#i-back"/></svg>
+        </button>
+        <h2 id="editor-title" class="bar__title">Ajusta tu foto</h2>
+        <button class="icon-btn" type="button" data-action="editor-reset" aria-label="Restablecer encuadre">
+          <svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg>
+        </button>
+      </div>
+
+      <div class="viewport" data-viewport>
+        <div class="stage stage--editor" data-stage="editor" tabindex="0"
+             aria-label="Área de encuadre. Usa las flechas para mover y + o − para ampliar.">
+          <canvas class="stage__photo" data-editor-photo width="0" height="0" aria-hidden="true"></canvas>
+          <img class="stage__frame" data-bind="frame" alt="">
+        </div>
+      </div>
+
+      <div class="editor-controls">
+        <p class="hint">Arrastra para mover · pellizca para ampliar</p>
+        <div class="zoom-row">
+          <button class="icon-btn icon-btn--round" type="button" data-action="zoom-out" aria-label="Reducir">
+            <svg class="icon" aria-hidden="true"><use href="#i-minus"/></svg>
+          </button>
+          <input class="range" type="range" min="1" max="5" step="0.01" value="1" data-zoom-range aria-label="Zoom">
+          <button class="icon-btn icon-btn--round" type="button" data-action="zoom-in" aria-label="Ampliar">
+            <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>
+          </button>
+        </div>
+        <button class="btn btn--primary btn--block" type="button" data-action="editor-confirm">
+          <svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>
+          <span>Listo</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ 4. RESULTADO ============ -->
+    <section class="screen screen--result" data-screen="result" aria-labelledby="result-title" inert>
+      <h2 id="result-title" class="visually-hidden">Tu fotografía</h2>
+      <div class="viewport" data-viewport>
+        <div class="stage stage--result" data-stage="result">
+          <img class="stage__result" data-result-img alt="Tu fotografía con el marco">
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <div class="segmented" role="radiogroup" aria-label="Formato" data-format-choice>
+          <button type="button" role="radio" class="segmented__opt" data-format="jpeg" aria-checked="true">JPG</button>
+          <button type="button" role="radio" class="segmented__opt" data-format="png" aria-checked="false">PNG</button>
+        </div>
+
+        <button class="btn btn--primary btn--xl btn--block" type="button" data-action="download">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+          <span>Descargar foto</span>
+        </button>
+
+        <div class="result-actions__row">
+          <button class="btn btn--light" type="button" data-action="share" hidden>
+            <svg class="icon" aria-hidden="true"><use href="#i-share"/></svg>
+            <span>Compartir</span>
+          </button>
+          <button class="btn btn--ghost" type="button" data-action="retake">
+            <svg class="icon" aria-hidden="true"><use href="#i-retake"/></svg>
+            <span>Otra foto</span>
+          </button>
+        </div>
+
+        <p class="hint hint--center" data-share-hint hidden>
+          Tu navegador no permite compartir archivos directamente. Descarga la foto y compártela desde tu galería o tus archivos.
+        </p>
+        <p class="hint hint--center">
+          ¿No se descargó? <a href="#" class="link" data-action="open-image" target="_blank" rel="noopener">Abrir la imagen</a> y mantenla pulsada para guardarla.
+        </p>
+      </div>
+    </section>
+
+    <!-- Aviso de navegador integrado / incompatible -->
+    <div class="sheet" data-inapp-sheet hidden role="dialog" aria-modal="true" aria-labelledby="inapp-title">
+      <div class="sheet__panel">
+        <svg class="icon icon--lg" aria-hidden="true"><use href="#i-external"/></svg>
+        <h2 id="inapp-title" class="sheet__title">Ábrelo en tu navegador</h2>
+        <p class="sheet__text" data-inapp-text>
+          Parece que estás dentro de otra aplicación que no permite usar la cámara.
+          Toca el menú <strong>⋯</strong> o <strong>⋮</strong> y elige <strong>«Abrir en el navegador»</strong> (Chrome o Safari).
+        </p>
+        <div class="sheet__actions">
+          <button class="btn btn--primary btn--block" type="button" data-action="copy-link">Copiar enlace</button>
+          <button class="btn btn--ghost btn--block" type="button" data-action="close-sheet">Continuar de todos modos</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" data-toast role="status" aria-live="polite"></div>
+    <input class="visually-hidden" type="file" accept="image/*" data-file-input tabindex="-1" aria-hidden="true">
+  </div>
+
+  <noscript>
+    <p class="noscript">Esta experiencia necesita JavaScript activado.</p>
+  </noscript>
+</body>
+</html>

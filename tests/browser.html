@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pruebas de composición (navegador)</title>
+  <style>
+    body { font: 14px/1.5 system-ui, sans-serif; margin: 24px; background: #111; color: #eee; }
+    li.pass::marker { content: '✔ '; color: #3ddc84; }
+    li.fail::marker { content: '✖ '; color: #ff6b5e; }
+    li.fail { color: #ff9b91; }
+    #summary { font-weight: 700; font-size: 18px; }
+    .thumbs { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+    .thumbs img { height: 160px; background: #333; }
+  </style>
+</head>
+<body>
+  <h1>Pruebas de composición con imágenes sintéticas</h1>
+  <p>Abrir mediante un servidor local: <code>http://localhost:8080/tests/browser.html</code></p>
+  <p id="summary">Ejecutando…</p>
+  <ol id="list"></ol>
+  <div class="thumbs" id="thumbs"></div>
+  <script type="module" src="browser-tests.js"></script>
+</body>
+</html>

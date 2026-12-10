@@ -1,0 +1,11 @@
+{
+  "name": "web-photo-booth",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cabina fotográfica web estática (GitHub Pages). Sin dependencias en producción.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/unit.test.js",
+    "serve": "python -m http.server 8080"
+  }
+}
