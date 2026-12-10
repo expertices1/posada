@@ -25,7 +25,10 @@ export async function shareFile(file, { title, text } = {}) {
   try {
     // Algunos destinos (p. ej. Instagram) descartan el texto si se envía junto
     // a archivos; se incluye igualmente porque otros (WhatsApp) sí lo usan.
-    await navigator.share({ files: [file], title, text });
+    const data = { files: [file] };
+    if (title) data.title = title;   // solo lo que esté configurado
+    if (text) data.text = text;
+    await navigator.share(data);
     return 'shared';
   } catch (err) {
     if (err?.name === 'AbortError') return 'cancelled'; // cancelación voluntaria: no es error

@@ -3,6 +3,22 @@
    Los cuatro colores de marca se sobrescriben en tiempo de ejecución
    desde config/campaign.js (js/app.js → applyTheme).
    ------------------------------------------------------------------ */
+/* Fuentes propias (OFL, ver assets/fonts/OFL.txt). Sin descargas externas. */
+@font-face {
+  font-family: "Posada Display";
+  src: url("../assets/fonts/posada-display-black-italic.woff2?v=b67ba925c6") format("woff2");
+  font-weight: 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("../assets/fonts/poppins-bold.woff2?v=b67ba925c6") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* Marca (valores por defecto) */
   --c-primary: #F5B83D;
@@ -23,6 +39,8 @@
   /* Tipografía: pila de sistema seleccionada (sin descargas externas) */
   --font-display: "Avenir Next", "Segoe UI Variable Display", "SF Pro Display",
                   "Helvetica Neue", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-title: "Posada Display", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-accent: "Poppins", var(--font-display);
   --font-body: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto,
                "Helvetica Neue", Arial, sans-serif;
   --fs-xs: 0.78rem;

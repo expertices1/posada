@@ -8,7 +8,7 @@
  * La misma función (photoDrawRect) se usa para la vista previa y la exportación,
  * por lo que ambas coinciden.
  */
-import { clamp } from './utils.js';
+import { clamp } from './utils.js?v=b67ba925c6';
 
 export const MIN_ZOOM = 1;
 export const MAX_ZOOM = 5;

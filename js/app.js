@@ -2,14 +2,14 @@
  * Orquestador de la interfaz: une estado, cámara, editor, composición,
  * descarga y compartir. La lógica de cada área vive en su propio módulo.
  */
-import config from '../config/campaign.js';
-import { store } from './state.js';
-import { Camera, CameraError, CameraErrorCode, cameraMessages, cameraSupport } from './camera.js';
-import { loadFrame, composeFromVideo, composeFromImage, canvasToBlob, releaseCanvas } from './compositor.js';
-import { ImageEditor, ImageFormatError, decodeImageFile } from './image-editor.js';
-import { canShareFile, shareFile } from './sharing.js';
-import { downloadBlob } from './download.js';
-import { buildFileName, mimeFor, containSize, readableOn, looksLikeInAppBrowser, wait } from './utils.js';
+import config from '../config/campaign.js?v=b67ba925c6';
+import { store } from './state.js?v=b67ba925c6';
+import { Camera, CameraError, CameraErrorCode, cameraMessages, cameraSupport } from './camera.js?v=b67ba925c6';
+import { loadFrame, composeFromVideo, composeFromImage, canvasToBlob, releaseCanvas } from './compositor.js?v=b67ba925c6';
+import { ImageEditor, ImageFormatError, decodeImageFile } from './image-editor.js?v=b67ba925c6';
+import { canShareFile, shareFile } from './sharing.js?v=b67ba925c6';
+import { downloadBlob } from './download.js?v=b67ba925c6';
+import { buildFileName, mimeFor, containSize, readableOn, looksLikeInAppBrowser, wait } from './utils.js?v=b67ba925c6';
 
 /* ------------------------------------------------------------------ */
 /* Referencias DOM                                                     */
@@ -51,6 +51,13 @@ const el = {
   startBtn: $('[data-action="start-camera"]'),
 };
 
+/**
+ * Versión de despliegue (la añade tools/stamp-version.py a la URL de este módulo).
+ * Se agrega a las imágenes de config para que los celulares no usen copias en caché.
+ */
+const VERSION = new URL(import.meta.url).searchParams.get('v');
+const withVersion = (path) => (VERSION && path ? `${path}${path.includes('?') ? '&' : '?'}v=${VERSION}` : path);
+
 const camera = new Camera(el.video);
 const editor = new ImageEditor(el.editorStage, el.editorView, el.zoomRange);
 let frameImg = null;
@@ -72,13 +79,25 @@ function applyConfig() {
   }
   if (c.text) root.setProperty('--c-text', c.text);
 
-  document.title = [config.appName, config.campaignName].filter(Boolean).join(' · ');
+  document.title = config.campaignName || document.title;
   for (const node of $$('[data-bind]')) {
     const key = node.dataset.bind;
     if (key === 'logo') {
-      if (config.logo) { node.src = config.logo; node.alt = config.campaignName || ''; node.hidden = false; }
+      if (config.logo) { node.src = withVersion(config.logo); node.alt = config.campaignName || ''; node.hidden = false; }
     } else if (key === 'frame') {
-      node.src = config.frame;
+      node.src = withVersion(config.frame);
+    } else if (key === 'welcomeTitle') {
+      const lines = [].concat(config.welcomeTitle || config.campaignName || '').filter(Boolean);
+      node.setAttribute('aria-label', lines.join(' '));
+      node.replaceChildren(...lines.map((line, i) => {
+        const span = document.createElement('span');
+        span.className = `welcome__title-line welcome__title-line--${i === 0 ? 'display' : 'sub'}`;
+        span.textContent = line;
+        return span;
+      }));
+    } else if (key === 'welcomeText' || key === 'privacyText') {
+      node.textContent = config[key] || '';
+      (node.closest('[data-privacy]') || node).hidden = !config[key];
     } else if (key === 'institutionalLink') {
       const l = config.institutionalLink;
       if (l?.url) { node.href = l.url; node.textContent = l.label || l.url; node.hidden = false; }
@@ -148,7 +167,7 @@ function layout() {
 /* ------------------------------------------------------------------ */
 async function initFrame() {
   try {
-    frameImg = await loadFrame(config.frame);
+    frameImg = await loadFrame(withVersion(config.frame));
     const { naturalWidth: w, naturalHeight: h } = frameImg;
     document.documentElement.style.setProperty('--frame-ratio', `${w} / ${h}`);
     editor.setFrameSize(w, h);

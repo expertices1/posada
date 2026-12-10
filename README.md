@@ -88,7 +88,9 @@ Todo está en **`config/campaign.js`**:
 
 | Clave | Para qué sirve |
 |---|---|
-| `campaignName`, `appName`, `welcomeText` | Textos de la pantalla de bienvenida y título de la pestaña |
+| `campaignName` | Título de la pestaña del navegador |
+| `welcomeTitle` | Título grande de la bienvenida; cada elemento es una línea (1.ª en cursiva de exhibición, 2.ª en mayúsculas espaciadas) |
+| `welcomeText`, `privacyText` | Textos opcionales (`''` los oculta) |
 | `logo`, `frame` | Rutas relativas a las imágenes |
 | `colors.primary / secondary / background / text` | Colores de marca (el color del texto sobre `primary` se calcula solo para mantener el contraste) |
 | `export.fileName` | Prefijo del archivo → `posada-icest-2026-20261209-180500.jpg` |
@@ -118,6 +120,26 @@ Genera el QR a partir de la **URL final con https://**:
 - En Chrome o Edge: abre la página, menú **⋮ → Compartir → Crear código QR** y descárgalo.
 - O usa cualquier generador de QR sin seguimiento. Imprímelo con al menos 3 × 3 cm y prueba el escaneo
   antes del evento.
+
+---
+
+## Publicar cambios sin problemas de caché
+
+GitHub Pages guarda los archivos en caché y no permite cambiar esa configuración, así que un celular puede
+seguir mostrando la versión anterior. Para evitarlo, **antes de cada commit** ejecuta:
+
+```powershell
+python tools/stamp-version.py
+```
+
+El script calcula una huella del contenido y la añade a cada archivo (`app.js?v=b67ba925c6`, `frame.png?v=…`).
+Cuando algo cambia, la dirección cambia y el navegador descarga la versión nueva sin borrar datos de
+navegación. Si no cambió nada, la versión se mantiene y la caché sigue sirviendo.
+
+La única pieza que no puede versionarse es `index.html`. GitHub Pages la guarda hasta **10 minutos**, así que
+tras publicar basta con esperar ese tiempo y recargar la página.
+
+`python tools/stamp-version.py --check` falla si alguien olvidó sellar la versión.
 
 ---
 
@@ -186,5 +208,6 @@ Abre la URL **https** publicada en cada teléfono y revisa:
   permiten). Cuando no está disponible, el botón se reemplaza por un aviso y queda la descarga.
 - **Resolución:** se piden 1920 × 1080 como ideal y se baja de forma gradual. La nitidez final depende de la
   cámara frontal del teléfono.
-- La tipografía usa fuentes del sistema (sin descargas). Si la identidad exige una fuente propia, añade el
-  `.woff2` al repositorio y declárala con `@font-face` en `tokens.css`.
+- Tipografías: *Posada Display* (un subconjunto renombrado de Playfair Display Black Italic) para el título y
+  Poppins Bold para títulos secundarios y botones. Ambas son de licencia OFL y van incluidas en `assets/fonts/`
+  (24 KB en total), sin servicios externos.

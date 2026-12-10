@@ -66,12 +66,41 @@
 
 .welcome__copy { text-align: center; display: grid; gap: var(--s-2); max-width: 30rem; }
 .welcome__title {
-  font-family: var(--font-display);
-  font-size: var(--fs-display);
-  font-weight: 800;
+  display: grid;
+  justify-items: center;
+  gap: var(--s-2);
   line-height: 1;
-  letter-spacing: -.025em;
 }
+.welcome__title-line--display {
+  font-family: var(--font-title);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(3.4rem, 19vw, 6.8rem);
+  letter-spacing: -.01em;
+  color: var(--c-primary);
+  padding-inline: .08em; /* evita recortar la cursiva */
+}
+.welcome__title-line--sub {
+  display: flex;
+  align-items: center;
+  gap: .9em;
+  font-family: var(--font-accent);
+  font-weight: 700;
+  font-size: clamp(1rem, 4.6vw, 1.5rem);
+  letter-spacing: .32em;
+  margin-right: -.32em; /* compensa el espaciado final para centrar */
+  text-transform: uppercase;
+  color: var(--c-text);
+}
+.welcome__title-line--sub::before,
+.welcome__title-line--sub::after {
+  content: "";
+  width: 1.6em;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--c-primary);
+}
+.welcome__title-line--sub::after { margin-right: .32em; }
 .welcome__text { color: var(--c-text-muted); font-size: var(--fs-md); }
 
 .welcome__actions {
@@ -97,6 +126,7 @@
 @media (max-height: 640px) {
   .welcome__text { display: none; }
   .screen--welcome { gap: var(--s-3); }
+  .welcome__title-line--display { font-size: clamp(2.6rem, 14vw, 4rem); }
 }
 
 /* Escritorio / horizontal amplio: dos columnas */
@@ -118,6 +148,8 @@
   .welcome__brand { grid-area: brand; align-self: start; }
   .welcome__preview { grid-area: preview; height: 100%; }
   .welcome__copy { grid-area: copy; text-align: left; align-self: end; }
+  .welcome__title { justify-items: start; }
+  .welcome__title-line--sub::before { display: none; }
   .welcome__actions { grid-area: actions; }
   .welcome__footer { grid-area: footer; justify-items: start; align-self: start; }
 }

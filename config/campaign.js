@@ -7,17 +7,24 @@
  * subdirectorios de GitHub Pages: usuario.github.io/repositorio/).
  */
 export default {
-  /** Nombre interno de la campaña (también aparece en el título de la pestaña). */
+  /** Nombre de la campaña (título de la pestaña del navegador). */
   campaignName: 'Posada ICEST 2026',
 
-  /** Nombre visible de la experiencia. */
-  appName: 'Photo Booth',
+  /**
+   * Título grande de la bienvenida. Cada elemento es una línea:
+   *   1.ª línea → fuente de exhibición (cursiva, grande)
+   *   2.ª línea → fuente secundaria (mayúsculas espaciadas)
+   */
+  welcomeTitle: ['Posada', 'ICEST 2026'],
 
-  /** Texto de bienvenida (breve). */
-  welcomeText: 'Tómate una foto con el marco de la posada y llévatela en segundos.',
+  /** Texto breve bajo el título. Deja '' para ocultarlo. */
+  welcomeText: '',
 
-  /** Logotipo (SVG o PNG). Deja '' para ocultarlo. */
-  logo: 'assets/branding/logo.svg',
+  /** Mensaje de privacidad al pie. Deja '' para ocultarlo. */
+  privacyText: '',
+
+  /** Logotipo (SVG o PNG) sobre el marco. Deja '' para ocultarlo. */
+  logo: '',
 
   /** Marco PNG con transparencia. Cualquier proporción: 9:16, 4:5, 1:1, 16:9… */
   frame: 'assets/frames/frame.png',
@@ -41,9 +48,13 @@ export default {
     allowFormatChoice: true,
   },
 
+  /**
+   * Texto que acompaña la foto al compartir. Deja '' lo que no quieras enviar.
+   * Nota: cada app decide si lo usa (Facebook suele ignorar el texto precargado).
+   */
   share: {
-    title: 'Mi foto en la Posada ICEST 2026',
-    text: '¡Así lo viví!',
+    title: '',
+    text: '',
     hashtag: '#PosadaICEST2026',
   },
 

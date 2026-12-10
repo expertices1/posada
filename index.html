@@ -5,17 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0A1538">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="Cabina fotográfica en tu navegador. Las fotos se procesan solo en tu dispositivo.">
+  <meta name="description" content="Tómate una foto con el marco de la Posada ICEST 2026.">
   <meta name="referrer" content="no-referrer">
-  <title>Photo Booth</title>
-  <link rel="icon" href="assets/branding/logo.svg" type="image/svg+xml">
-  <link rel="modulepreload" href="config/campaign.js">
-  <link rel="stylesheet" href="styles/tokens.css">
-  <link rel="stylesheet" href="styles/base.css">
-  <link rel="stylesheet" href="styles/components.css">
-  <link rel="stylesheet" href="styles/screens.css">
-  <link rel="stylesheet" href="styles/animations.css">
-  <script type="module" src="js/app.js"></script>
+  <title>Posada ICEST 2026</title>
+  <link rel="icon" href="assets/branding/logo.svg?v=b67ba925c6" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/posada-display-black-italic.woff2?v=b67ba925c6" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="config/campaign.js?v=b67ba925c6">
+  <link rel="stylesheet" href="styles/tokens.css?v=b67ba925c6">
+  <link rel="stylesheet" href="styles/base.css?v=b67ba925c6">
+  <link rel="stylesheet" href="styles/components.css?v=b67ba925c6">
+  <link rel="stylesheet" href="styles/screens.css?v=b67ba925c6">
+  <link rel="stylesheet" href="styles/animations.css?v=b67ba925c6">
+  <script type="module" src="js/app.js?v=b67ba925c6"></script>
 </head>
 <body>
   <!-- Iconografía (sprite SVG en línea: 0 solicitudes extra) -->
@@ -49,17 +50,13 @@
 
       <figure class="welcome__preview" aria-hidden="true">
         <div class="frame-box" data-frame-box>
-          <div class="frame-box__placeholder">
-            <svg viewBox="0 0 100 100" preserveAspectRatio="xMidYMax meet"><circle cx="50" cy="42" r="15"/><path d="M18 100c2-20 15-32 32-32s30 12 32 32z"/></svg>
-          </div>
           <img class="frame-box__frame" data-bind="frame" alt="">
         </div>
       </figure>
 
       <div class="welcome__copy">
-        <p class="eyebrow" data-bind="campaignName"></p>
-        <h1 id="welcome-title" class="welcome__title" data-bind="appName"></h1>
-        <p class="welcome__text" data-bind="welcomeText"></p>
+        <h1 id="welcome-title" class="welcome__title" data-bind="welcomeTitle"></h1>
+        <p class="welcome__text" data-bind="welcomeText" hidden></p>
       </div>
 
       <div class="welcome__actions">
@@ -74,9 +71,9 @@
       </div>
 
       <footer class="welcome__footer">
-        <p class="privacy-note">
+        <p class="privacy-note" data-privacy hidden>
           <svg class="icon icon--sm" aria-hidden="true"><use href="#i-lock"/></svg>
-          <span>Tus fotos se procesan solo en este dispositivo. No se suben ni se guardan en ningún servidor.</span>
+          <span data-bind="privacyText"></span>
         </p>
         <a class="institutional-link" data-bind="institutionalLink" target="_blank" rel="noopener noreferrer" hidden></a>
       </footer>
