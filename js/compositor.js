@@ -3,8 +3,8 @@
  * Solo se ejecuta al capturar/confirmar (nunca por fotograma):
  * la vista previa en vivo es un PNG superpuesto con CSS.
  */
-import { coverRect, limitSize, mimeFor } from './utils.js?v=b67ba925c6';
-import { photoDrawRect } from './image-editor.js?v=b67ba925c6';
+import { coverRect, limitSize, mimeFor } from './utils.js?v=92200dd3f0';
+import { photoDrawRect } from './image-editor.js?v=92200dd3f0';
 
 /** Carga el marco y detecta sus dimensiones originales. */
 export function loadFrame(src) {

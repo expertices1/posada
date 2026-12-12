@@ -6,14 +6,14 @@
 /* Fuentes propias (OFL, ver assets/fonts/OFL.txt). Sin descargas externas. */
 @font-face {
   font-family: "Posada Display";
-  src: url("../assets/fonts/posada-display-black-italic.woff2?v=b67ba925c6") format("woff2");
+  src: url("../assets/fonts/posada-display-black-italic.woff2?v=92200dd3f0") format("woff2");
   font-weight: 900;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
   font-family: "Poppins";
-  src: url("../assets/fonts/poppins-bold.woff2?v=b67ba925c6") format("woff2");
+  src: url("../assets/fonts/poppins-bold.woff2?v=92200dd3f0") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;

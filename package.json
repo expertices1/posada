@@ -5,7 +5,7 @@
   "description": "Cabina fotográfica web estática (GitHub Pages). Sin dependencias en producción.",
   "type": "module",
   "scripts": {
-    "test": "node --test tests/unit.test.js",
+    "test": "node --test tests/unit.test.js tests/archive.test.js",
     "serve": "python -m http.server 8080"
   }
 }

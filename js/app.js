@@ -2,14 +2,15 @@
  * Orquestador de la interfaz: une estado, cámara, editor, composición,
  * descarga y compartir. La lógica de cada área vive en su propio módulo.
  */
-import config from '../config/campaign.js?v=b67ba925c6';
-import { store } from './state.js?v=b67ba925c6';
-import { Camera, CameraError, CameraErrorCode, cameraMessages, cameraSupport } from './camera.js?v=b67ba925c6';
-import { loadFrame, composeFromVideo, composeFromImage, canvasToBlob, releaseCanvas } from './compositor.js?v=b67ba925c6';
-import { ImageEditor, ImageFormatError, decodeImageFile } from './image-editor.js?v=b67ba925c6';
-import { canShareFile, shareFile } from './sharing.js?v=b67ba925c6';
-import { downloadBlob } from './download.js?v=b67ba925c6';
-import { buildFileName, mimeFor, containSize, readableOn, looksLikeInAppBrowser, wait } from './utils.js?v=b67ba925c6';
+import config from '../config/campaign.js?v=92200dd3f0';
+import { store } from './state.js?v=92200dd3f0';
+import { Camera, CameraError, CameraErrorCode, cameraMessages, cameraSupport } from './camera.js?v=92200dd3f0';
+import { loadFrame, composeFromVideo, composeFromImage, canvasToBlob, releaseCanvas } from './compositor.js?v=92200dd3f0';
+import { ImageEditor, ImageFormatError, decodeImageFile } from './image-editor.js?v=92200dd3f0';
+import { canShareFile, shareFile } from './sharing.js?v=92200dd3f0';
+import { downloadBlob } from './download.js?v=92200dd3f0';
+import { createArchive } from './archive.js?v=92200dd3f0';
+import { buildFileName, mimeFor, containSize, readableOn, looksLikeInAppBrowser, wait } from './utils.js?v=92200dd3f0';
 
 /* ------------------------------------------------------------------ */
 /* Referencias DOM                                                     */
@@ -58,6 +59,7 @@ const el = {
 const VERSION = new URL(import.meta.url).searchParams.get('v');
 const withVersion = (path) => (VERSION && path ? `${path}${path.includes('?') ? '&' : '?'}v=${VERSION}` : path);
 
+const archive = createArchive(config.archive);
 const camera = new Camera(el.video);
 const editor = new ImageEditor(el.editorStage, el.editorView, el.zoomRange);
 let frameImg = null;
@@ -359,6 +361,7 @@ async function finalize(canvas, source) {
     store.set({ result: { ...built, canvas }, source, capture: 'idle' });
     renderResult(true);
     go('result');
+    if (source === 'camera') archive.enqueue(built.blob, built.fileName); // sin await: no bloquea
   } catch (err) {
     console.error(err);
     releaseCanvas(canvas);
@@ -599,4 +602,4 @@ initFrame();
 checkEnvironment();
 
 // Exposición mínima para pruebas manuales/automatizadas (sin datos personales)
-window.__photobooth = { store, layout };
+window.__photobooth = { store, layout, archive };

@@ -1,7 +1,8 @@
 # Web Photo Booth · Posada ICEST 2026
 
 Cabina fotográfica que funciona directamente en el navegador: **entrar → tomar la foto → descargar**.
-Sin instalación ni registro, y sin servidor. Las fotos se procesan **solo en el dispositivo** y nunca se suben.
+Sin instalación ni registro. Las fotos se componen en el dispositivo y, si `archive.endpoint` está configurado, se
+guarda automáticamente una copia de las tomadas con la cámara en la carpeta de Drive del evento.
 
 - 100 % estática (HTML + CSS + JavaScript con módulos ES6). Sin frameworks ni dependencias.
 - Lista para GitHub Pages desde `main` / raíz. No necesita compilación.
@@ -31,9 +32,12 @@ js/
   image-editor.js       Importación, mover/zoom (gestos + controles), EXIF
   download.js           Descarga con Blob/Object URL
   sharing.js            Web Share API (navigator.canShare)
+  archive.js            Copia automática a Drive en segundo plano, con reintentos
   utils.js              Funciones puras: object-fit cover, nombres, límites…
 tests/
   unit.test.js          Pruebas unitarias (Node, sin dependencias)
+  archive.test.js       Pruebas de la copia automática
+  mock-drive.js         Simulador local del script de Drive
   browser.html          Pruebas de composición en navegador con imágenes sintéticas
   fixtures/             Marcos de prueba 1:1, 4:5 y 16:9
 tools/make-test-frames.py  Genera marcos de prueba (solo desarrollo)
@@ -97,6 +101,7 @@ Todo está en **`config/campaign.js`**:
 | `export.format`, `export.jpegQuality` | `'jpeg'` (predeterminado, 0.95) o `'png'` |
 | `export.allowFormatChoice` | Muestra el selector JPG/PNG en el resultado |
 | `share.title / text / hashtag` | Texto que acompaña al compartir (cada app decide si lo usa) |
+| `archive.enabled / endpoint / eventCode` | Copia automática de las fotos a Drive |
 | `institutionalLink` | Enlace opcional al pie de la bienvenida |
 | `features.galleryImport`, `features.timer`, `features.timerOptions` | Activar o desactivar funciones |
 
@@ -151,7 +156,7 @@ tras publicar basta con esperar ese tiempo y recargar la página.
 npm test
 ```
 
-(equivale a `node --test tests/unit.test.js`; requiere Node 18 o superior y no instala nada). Cubre el recorte
+(equivale a `node --test tests/unit.test.js tests/archive.test.js`; requiere Node 18 o superior y no instala nada). Cubre el recorte
 *object-fit: cover* en todas las proporciones, el ajuste *contain*, los límites de memoria, los nombres de
 archivo, el contraste de color, el editor (cobertura, límites de zoom/desplazamiento, zoom alrededor del punto
 de pellizco), la clasificación de errores de cámara y la escalera de resoluciones sin micrófono.
@@ -186,7 +191,11 @@ Abre la URL **https** publicada en cada teléfono y revisa:
 
 ## Privacidad
 
-- Todas las fotos se procesan localmente con Canvas. No hay `fetch` ni `XMLHttpRequest`, ni analítica ni cookies.
+- La composición se hace localmente con Canvas. No hay analítica ni cookies.
+- **Copia del evento:** con `archive.endpoint` configurado, cada foto tomada con la cámara se envía sola a la carpeta
+  de Drive. Las elegidas de la galería no se envían. Los asistentes deben saberlo antes de usar la app (leyenda en
+  las tarjetas del QR).
+- Con `archive.endpoint` vacío o `archive.enabled: false`, ninguna foto sale del dispositivo.
 - No se usa `localStorage` ni `IndexedDB`. La foto vive en memoria (Blob/Object URL) y se libera al repetir
   o al salir.
 - Los *tracks* de la cámara se detienen al salir de la pantalla de cámara, al ocultar la pestaña o al cerrarla.
@@ -195,6 +204,9 @@ Abre la URL **https** publicada en cada teléfono y revisa:
 
 ## Limitaciones conocidas
 
+- **Copia automática:** reintenta mientras la página siga abierta. Si se cierra antes de terminar, esa copia se pierde.
+- **Dirección de subida pública:** el script valida código, nombre, tamaño y tipo de archivo, pero cualquiera puede ver
+  la dirección en el código de la página. Archiva la implementación al terminar el evento.
 - **Guardar en la galería:** los navegadores **descargan** el archivo; no pueden escribir en la galería.
   En iOS la descarga va a la app Archivos. Para llevarla a Fotos, lo más cómodo es **Compartir → Guardar imagen**,
   o «Abrir la imagen» y mantenerla pulsada.

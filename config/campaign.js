@@ -64,6 +64,18 @@ export default {
     url: '',
   },
 
+  /**
+   * Copia automática de las fotos tomadas con la cámara (no las de la galería)
+   * a la carpeta de Drive del evento. Sin `endpoint` no se envía nada.
+   * `eventCode` debe coincidir con el del script; es visible en la página,
+   * así que solo filtra envíos ajenos, no es una contraseña.
+   */
+  archive: {
+    enabled: true,
+    endpoint: 'https://script.google.com/macros/s/AKfycbzBtZch0K0_AdknlovxssDRud1vu1RMf5Jl1qjcjnc40sUGBnx2KDw-V02TLq2CakrN4w/exec',
+    eventCode: 'posada-icest-2026',
+  },
+
   features: {
     /** Botón «Elegir de mi galería». */
     galleryImport: true,
